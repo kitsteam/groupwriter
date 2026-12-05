@@ -1,13 +1,15 @@
-ARG NODE_VERSION=24.22.1
+ARG NODE_VERSION=24.22.3
 ARG ALPINE_VERSION=3.24
-ARG PNPM_VERSION=10.33.4
+ARG PNPM_VERSION=10.34.9
 
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS base
 
 ENV APP_PATH=/home/node/app
 WORKDIR $APP_PATH
 
-RUN apk add --no-cache tini \
+# zlib is upgraded because the base image ships a release with CVE-2026-4738.
+RUN apk upgrade --no-cache zlib \
+ && apk add --no-cache tini \
  && corepack enable \
  && chown node:node $APP_PATH
 

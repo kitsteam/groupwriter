@@ -1,0 +1,20 @@
+{
+  "supplier": { "name": "b310 digital", "url": "https://b310.de" },
+  "license": "MIT",
+  "images": [
+    {
+      "name": "groupwriter-frontend",
+      "image": "ghcr.io/b310-digital/groupwriter/groupwriter-frontend",
+      "requiredPackages": [
+        "groupwriter-editor",
+        "@packages/tiptap-extension-color-with-classes",
+        "react"
+      ]
+    },
+    {
+      "name": "groupwriter-backend",
+      "image": "ghcr.io/b310-digital/groupwriter/groupwriter-backend",
+      "requiredPackages": ["groupwriter-backend", "@prisma/client", "pg"]
+    }
+  ]
+}

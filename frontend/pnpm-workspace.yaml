@@ -17,6 +17,8 @@ allowBuilds:
 # entries whose selector no longer matches any node in pnpm-lock.yaml.
 overrides:
   'jspdf@<=4.2.0': '>=4.2.1'
+  # GHSA-hrxw-jjj6-2g2j / GHSA-qm7q-q8h9-jg8q. Parent: jspdf.
+  'dompurify@>=3.0.0 <3.5.0': '>=3.5.0 <4.0.0'
   'ws@>=8.0.0 <8.21.0': '>=8.21.0 <9'
   # GHSA-vmh5-mc38-953g, -vxpw-j846-p89q, -hm92-r4w5-c3mj, -4cwx-7wf7-3272,
   # -rfgv-xxqx-mfg5, -w293-vg96-wgc3. Parent: jsdom.
