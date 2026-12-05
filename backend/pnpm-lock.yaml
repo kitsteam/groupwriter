@@ -43,9 +43,6 @@ importers:
       '@prisma/client':
         specifier: ^7.10.1
         version: 7.10.1(prisma@7.10.1(@types/node@24.19.2)(@types/react@19.3.0)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)(typescript@5.9.3))(typescript@5.9.3)
-      '@types/formidable':
-        specifier: ^3.5.1
-        version: 3.5.1
       cookie:
         specifier: ^1.1.1
         version: 1.1.1
@@ -80,6 +77,9 @@ importers:
       '@smithy/util-stream':
         specifier: ^4.8.2
         version: 4.8.2
+      '@types/formidable':
+        specifier: ^3.5.1
+        version: 3.5.1
       '@types/jsonwebtoken':
         specifier: ^9.0.10
         version: 9.0.10
