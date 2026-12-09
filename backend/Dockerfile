@@ -1,14 +1,15 @@
 ARG NODE_VERSION=24.22.3
 ARG ALPINE_VERSION=3.24
-ARG PNPM_VERSION=10.34.9
+ARG PNPM_VERSION=12.25.1
 
 FROM node:${NODE_VERSION}-alpine${ALPINE_VERSION} AS base
 
 ENV APP_PATH=/home/node/app
 WORKDIR $APP_PATH
 
-# zlib is upgraded because the base image ships a release with CVE-2026-4738.
-RUN apk upgrade --no-cache zlib \
+# zlib, OpenSSL and BusyBox are upgraded because the base image still contains
+# the releases before their security fixes.
+RUN apk upgrade --no-cache zlib libssl3 libcrypto3 busybox busybox-binsh ssl_client \
  && apk add --no-cache tini \
  && corepack enable \
  && chown node:node $APP_PATH
@@ -40,6 +41,10 @@ FROM base AS development
 FROM base AS production
 
 ENV NODE_ENV=production
+# pnpm checks the installation before it runs a script and installs when the
+# check fails. The image contains the complete installation, and a container
+# start must not wait for the package registry.
+ENV pnpm_config_verify_deps_before_run=false
 
 COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --prod

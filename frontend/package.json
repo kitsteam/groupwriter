@@ -6,7 +6,7 @@
   "description": "groupwriter editor",
   "homepage": "https://b310.de",
   "author": "B310 Digital GmbH",
-  "packageManager": "pnpm@10.34.9",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": "^24.0"
   },

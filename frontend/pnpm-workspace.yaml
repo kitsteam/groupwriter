@@ -2,7 +2,9 @@ packages:
   - 'packages/*'
 # 7-day quarantine on newly published versions (mitigates fast-revoked malicious releases).
 minimumReleaseAge: 10080
-# Lifecycle-script allowlist. pnpm 10 blocks dependency build scripts by default.
+# New `pnpm add` calls write exact versions.
+saveExact: true
+# Lifecycle-script allowlist. pnpm blocks dependency build scripts by default.
 # strictDepBuilds turns an unreviewed build script into a hard install failure
 # instead of a warning, so a new dependency lifecycle script gates CI.
 # @parcel/watcher and esbuild ship native binaries vite needs; core-js's postinstall
@@ -39,3 +41,5 @@ overrides:
   'browserslist@<4.28.7': '>=4.28.7 <5.0.0'
   # GHSA-qhr7-859c-m2p7 / GHSA-6j4f-fj2g-mc7p (recursion DoS). Parent: eslint > minimatch.
   'brace-expansion@>=4.0.0 <5.0.11': '>=5.0.11 <6.0.0'
+  # GHSA-ghv9-86vm-4v8m / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f. Parent: eslint.
+  'cross-spawn@>=7.0.0 <7.1.1': '>=7.1.1 <8.0.0'

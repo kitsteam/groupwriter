@@ -33,9 +33,25 @@ jobs:
               VITE_HOCUSPOCUS_SUBDOMAIN=write-backend
               VITE_LEGAL_URL=https://kits.blog/impressum/
               VITE_PRIVACY_STATEMENT_URL=https://kits.blog/datenschutz/#groupwriter
+            build-contexts: |
+              sbom-scripts=.github/scripts/sbom
             platform: linux/amd64
             runner: ubuntu-latest
             suffix: amd64
+          - name: frontend
+            image: frontend
+            context: ./frontend
+            dockerfile: ./frontend/Dockerfile
+            build-args: |
+              VITE_HOCUSPOCUS_SUBDOMAIN=write-backend
+              VITE_LEGAL_URL=https://kits.blog/impressum/
+              VITE_PRIVACY_STATEMENT_URL=https://kits.blog/datenschutz/#groupwriter
+            build-contexts: |
+              sbom-scripts=.github/scripts/sbom
+            platform: linux/arm64
+            runner: ubuntu-24.04-arm
+            suffix: arm64
+          # backend
           - name: backend
             image: backend
             context: ./backend
@@ -84,6 +100,7 @@ jobs:
           platforms: ${{ matrix.platform }}
           target: production
           build-args: ${{ matrix.build-args }}
+          build-contexts: ${{ matrix.build-contexts }}
           labels: ${{ steps.meta.outputs.labels }}
           outputs: type=image,name=${{ env.REGISTRY }}/${{ github.repository }}/${{ github.event.repository.name }}-${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.suffix }}
