@@ -1,10 +1,10 @@
 {
-  "supplier": { "name": "b310 digital", "url": "https://b310.de" },
+  "supplier": { "name": "kitsteam", "url": "https://kits.blog" },
   "license": "MIT",
   "images": [
     {
       "name": "groupwriter-frontend",
-      "image": "ghcr.io/b310-digital/groupwriter/groupwriter-frontend",
+      "image": "ghcr.io/kitsteam/groupwriter/groupwriter-frontend",
       "requiredPackages": [
         "groupwriter-editor",
         "@packages/tiptap-extension-color-with-classes",
@@ -13,7 +13,7 @@
     },
     {
       "name": "groupwriter-backend",
-      "image": "ghcr.io/b310-digital/groupwriter/groupwriter-backend",
+      "image": "ghcr.io/kitsteam/groupwriter/groupwriter-backend",
       "requiredPackages": ["groupwriter-backend", "@prisma/client", "pg"]
     }
   ]

@@ -21,7 +21,6 @@
 !package.json
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
-!.npmrc
 !postcss.config.mjs
 !README.md
 !tsconfig.json

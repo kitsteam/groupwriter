@@ -20,7 +20,6 @@
 !package.json
 !pnpm-lock.yaml
 !pnpm-workspace.yaml
-!.npmrc
 !README.md
 !tsconfig.json
 !tsconfig.prod.json
