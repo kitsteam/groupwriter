@@ -10,6 +10,7 @@
   },
   "scripts": {
     "start:prod": "node dist/src/app.js",
+    "prod:migrate": "prisma migrate deploy --config dist/prisma.config.ts",
     "start:dev": "ts-node src/app.ts",
     "build:prod": "tsc -p ./tsconfig.prod.json",
     "lint": "eslint .",
