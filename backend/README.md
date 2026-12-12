@@ -29,6 +29,21 @@ docker compose exec app pnpm run start:dev
 
 https://www.prisma.io/docs/orm/prisma-migrate/understanding-prisma-migrate
 
+### Production
+
+The production image contains Node.js and the production dependencies, but no
+package manager. The entrypoint applies the pending migrations with
+`prisma migrate deploy` and then starts the server. Both are `package.json`
+scripts that node runs itself:
+
+```bash
+node --run prod:migrate
+node --run start:prod
+```
+
+The image runs as the numeric user `1000:1000` and works with a read-only root
+file system.
+
 ### Options / ENV Variables
 
 - `PORT`: Port

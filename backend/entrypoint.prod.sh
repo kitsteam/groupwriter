@@ -1,7 +1,9 @@
 #!/bin/sh
 
-echo "Creating the schema..."
-pnpm exec prisma migrate deploy --config dist/prisma.config.ts
+# The image contains no package manager, so node runs the package.json scripts
+# itself.
+echo "Applying the database migrations..."
+node --run prod:migrate
 
 echo "Starting the application..."
-exec pnpm run start:prod
+exec node --run start:prod
